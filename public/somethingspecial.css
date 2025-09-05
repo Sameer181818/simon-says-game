@@ -1,0 +1,228 @@
+/* Base */
+body {
+  font-family: 'Arial', sans-serif;
+  text-align: center;
+  background-color: black;
+  color: white;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.5s ease-in-out;
+}
+
+/* Layout wrappers */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 20px;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  text-shadow: 0 0 15px cyan;
+  animation: glow 2s infinite alternate;
+}
+@keyframes glow {
+  0% { text-shadow: 0 0 10px cyan; }
+  100% { text-shadow: 0 0 25px cyan; }
+}
+
+#status-text,
+h2 {
+  font-size: 1.2rem;
+  margin: 0;
+  opacity: 0.9;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  align-items: center;
+}
+
+.player-input {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 10px 12px;
+  border-radius: 16px;
+  backdrop-filter: blur(3px);
+}
+
+.player-input label {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.player-input input {
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 10px;
+  padding: 8px 10px;
+  outline: none;
+}
+
+.mini-btn {
+  border: 1px solid rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.08);
+  color: white;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+.mini-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 12px rgba(255,255,255,0.25);
+}
+
+.hint {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+/* Game + Leaderboard two-column area */
+.game-and-board {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .game-and-board { grid-template-columns: 1fr; }
+}
+
+/* === Your existing game button styles (kept) === */
+.btn-container {
+  margin: 120px auto 24px;
+  display: grid;
+  grid-template-columns: repeat(2, 150px);
+  grid-template-rows: repeat(2, 150px);
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn {
+  margin: 0;
+  width: 150px;
+  height: 150px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  font-weight: bold;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  border: 5px solid rgba(255, 255, 255, 0.2);
+}
+
+.red { background-color: red; }
+.yellow { background-color: yellow; color: black; }
+.green { background-color: green; }
+.purple { background-color: purple; }
+
+/* Optional: if you later add a blue button
+.blue { background-color: blue; } */
+
+.btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0px 0px 20px white;
+}
+.btn:active { transform: scale(0. Nine); } /* keeps your click feel */
+.btn:active { transform: scale(0.9); }      /* (fixed the value) */
+
+/* Flash effects (kept) */
+.flash { animation: flashEffect 0.3s; }
+@keyframes flashEffect {
+  0% { opacity: 1; }
+  50% { opacity: 0.2; }
+  100% { opacity: 1; }
+}
+
+.userflash { animation: userClick 0.2s; }
+@keyframes userClick {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.shake { animation: shakeEffect 0.5s; }
+@keyframes shakeEffect {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(4px, -4px); }
+  50% { transform: translate(-4px, 4px); }
+  75% { transform: translate(4px, -4px); }
+}
+
+/* Game over */
+.gameover-text {
+  font-size: 2.5rem;
+  color: red;
+  text-shadow: 0px 0px 20px red;
+  animation: blink 1s infinite;
+}
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+/* Leaderboard panel */
+.leaderboard {
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 20px;
+  padding: 16px;
+  text-align: left;
+  box-shadow: 0 0 20px rgba(0,0,0,0.35);
+  min-height: 150px;
+}
+
+.board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.board-list {
+  margin: 0;
+  padding: 0 8px;
+  list-style: decimal;
+}
+.board-list li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px dashed rgba(255,255,255,0.15);
+}
+.board-list li:last-child { border-bottom: none; }
+.board-list .name  { opacity: 0.95; }
+.board-list .score { opacity: 0.9; font-weight: bold; }
+
+/* Background flicker keyframes (kept reference) */
+@keyframes flicker {
+  0% { background-color: black; }
+  50% { background-color: darkred; }
+  100% { background-color: black; }
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Something Amazing Game</title>
+    <link rel="stylesheet" href="somethingspecial.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>something amazing</h1>
+        <h2 id="status-text">press any key to start the game</h2>
+      </header>
+
+      <section class="controls">
+        <div class="player-input">
+          <label for="playerName">Player name</label>
+          <input id="playerName" type="text" placeholder="Anonymous" />
+          <button
+            id="saveNameBtn"
+            class="mini-btn"
+            type="button"
+            title="Save name to use with scores"
+          >
+            Save
+          </button>
+        </div>
+        <div class="hint">
+          Tip: after game over, your score will be saved to MongoDB.
+        </div>
+      </section>
+
+      <section class="game-and-board">
+        <!-- Game Buttons -->
+        <div class="btn-container">
+          <div class="line-one">
+            <div class="btn red" type="button" id="red">1</div>
+            <div class="btn yellow" type="button" id="yellow">2</div>
+          </div>
+          <div class="line-two">
+            <div class="btn green" type="button" id="green">3</div>
+            <div class="btn purple" type="button" id="purple">4</div>
+          </div>
+        </div>
+
+        <!-- Leaderboard -->
+        <aside class="leaderboard">
+          <div class="board-head">
+            <span>🏆 Leaderboard</span>
+            <button
+              id="refreshBoard"
+              class="mini-btn"
+              type="button"
+              title="Refresh leaderboard"
+            >
+              Refresh
+            </button>
+          </div>
+          <ol id="leaderList" class="board-list">
+            <!-- JS will inject top scores here -->
+            <!-- Example:
+          <li><span class="name">Sameer</span><span class="score">27</span></li>
+          --></ol>
+        </aside>
+      </section>
+    </main>
+
+    <!-- Your game logic lives here -->
+    <script src="somethingspecial.js"></script>
+  </body>
+</html>
